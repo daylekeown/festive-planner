@@ -1,0 +1,6 @@
+# Minimal Supabase CLI config, used only to deploy the recipe import function.
+project_id = "festive-planner"
+
+[functions.import-recipe]
+# The function checks the signed-in user itself (works with both old and new Supabase keys).
+verify_jwt = false

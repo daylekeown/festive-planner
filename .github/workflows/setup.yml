@@ -1,0 +1,39 @@
+name: Setup Supabase
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_ref:
+        description: "Supabase project ID (the bit before .supabase.co in your Project URL)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: ${{ inputs.project_ref }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install script dependencies
+        run: npm install --prefix scripts --no-audit --no-fund
+      - name: Create tables, notification keys and app settings
+        run: node scripts/setup.mjs
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Deploy the recipe import function
+        run: supabase functions deploy import-recipe --project-ref "$PROJECT_REF" --no-verify-jwt --use-api
+      - name: Save the connection settings to the app
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/config.js
+          if git diff --cached --quiet; then echo "No change"; else git commit -m "Connect app to Supabase" && git push; fi

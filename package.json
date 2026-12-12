@@ -1,0 +1,6 @@
+{
+  "name": "festive-planner",
+  "private": true,
+  "type": "module",
+  "description": "Shared Christmas & events planner (static web app). Server scripts live in scripts/."
+}

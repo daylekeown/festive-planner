@@ -1,0 +1,9 @@
+{
+  "name": "festive-planner-scripts",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "web-push": "^3.6.7"
+  }
+}
