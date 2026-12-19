@@ -3,6 +3,6 @@
 // Leave them empty to run the app in local-only mode on one device.
 export const CONFIG = {
   appName: 'Festive Planner',
-  supabaseUrl: '',
-  supabaseKey: '',
+  supabaseUrl: 'https://qwmmmpligyfsbssrqhqu.supabase.co',
+  supabaseKey: 'sb_publishable_TG6AQCbs5Bwr0dBvPOmTWA_WXWdtaEu',
 };
