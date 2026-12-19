@@ -6,9 +6,17 @@ import fs from 'node:fs';
 import webpush from 'web-push';
 
 const ref = (process.env.PROJECT_REF || '').trim().replace(/^https?:\/\//, '').replace(/\.supabase\.co.*$/, '');
-const token = process.env.SUPABASE_ACCESS_TOKEN;
+const token = (process.env.SUPABASE_ACCESS_TOKEN || '').trim();
 if (!/^[a-z0-9]{15,30}$/.test(ref)) { console.error(`"${ref}" doesn't look like a Supabase project ID (e.g. abcdefghijklmnopqrst).`); process.exit(1); }
 if (!token) { console.error('Missing the SUPABASE_ACCESS_TOKEN secret.'); process.exit(1); }
+if (!token.startsWith('sbp_')) {
+  const kind = token.startsWith('sb_secret_') ? 'the project secret key (that one belongs in SUPABASE_SERVICE_ROLE_KEY)'
+    : token.startsWith('sb_publishable_') ? 'the publishable key'
+    : token.startsWith('eyJ') ? 'an API key (anon/service_role)'
+    : 'not an access token';
+  console.error(`SUPABASE_ACCESS_TOKEN looks like ${kind}. It should be a personal access token starting with sbp_ — make one in Supabase under your profile picture → Account preferences → Access Tokens.`);
+  process.exit(1);
+}
 
 async function api(path, opts = {}) {
   const res = await fetch(`https://api.supabase.com/v1/projects/${ref}${path}`, {
