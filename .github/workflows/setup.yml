@@ -30,7 +30,7 @@ jobs:
         with:
           version: latest
       - name: Deploy the recipe import function
-        run: supabase functions deploy import-recipe --project-ref "$PROJECT_REF" --no-verify-jwt --use-api
+        run: supabase functions deploy import-recipe --project-ref "$PROJECT_REF" --no-verify-jwt --use-api --yes
       - name: Save the connection settings to the app
         run: |
           git config user.name "github-actions[bot]"
